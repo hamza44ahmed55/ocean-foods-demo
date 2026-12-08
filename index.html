@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7c1424">
+<meta name="description" content="كتالوج منتجات لمبادا من أوشن فودز، مع طلب مباشر عبر واتساب.">
+<title>لمبادا / أوشن فودز — كتالوج المنتجات</title>
+<style>
+  :root{
+    --bg:#fbf4ea;
+    --surface:#fffdf9;
+    --ink:#2a1b16;
+    --muted:#6b5a52;
+    --accent:#7c1424;
+    --accent-dark:#5b0e1a;
+    --accent-soft:#f3dfe1;
+    --line:#eadccf;
+    --shadow:0 18px 50px rgba(69,41,27,.07);
+  }
+
+  *,
+  *::before,
+  *::after{box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 10% 0%, rgba(124,20,36,.06), transparent 32rem),
+      var(--bg);
+    color:var(--ink);
+    font-family:system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  img{max-width:100%;display:block;}
+  button{font:inherit;}
+
+  :where(a, button):focus-visible{
+    outline:3px solid var(--ink);
+    outline-offset:3px;
+  }
+
+  .proposal-strip{
+    background:#211615;
+    color:#f8eee8;
+    text-align:center;
+    font-size:.78rem;
+    font-weight:700;
+    line-height:1.45;
+    padding:8px 14px;
+  }
+
+  .wrap{
+    width:min(1120px, calc(100% - 32px));
+    margin-inline:auto;
+  }
+
+  .site-header{
+    padding:26px 0 14px;
+  }
+
+  .brand-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+
+  .brand-mark{
+    flex:0 0 auto;
+    width:58px;
+    height:58px;
+    border-radius:18px;
+    display:grid;
+    place-items:center;
+    background:var(--accent);
+    color:#fff;
+    font-size:1.8rem;
+    font-weight:800;
+    box-shadow:0 10px 24px rgba(124,20,36,.18);
+  }
+
+  .brand-title{
+    margin:0;
+    font-size:clamp(1.55rem, 4.5vw, 2.7rem);
+    line-height:1.15;
+    font-weight:800;
+  }
+
+  .brand-slash{
+    color:var(--accent);
+    font-weight:600;
+    margin-inline:4px;
+  }
+
+  .brand-ocean{
+    color:var(--accent);
+    font-weight:800;
+  }
+
+  .tagline{
+    margin:4px 0 0;
+    color:var(--muted);
+    font-size:clamp(.85rem, 2.2vw, 1rem);
+    font-weight:700;
+  }
+
+  .hero{
+    padding:8px 0 18px;
+  }
+
+  .hero-inner{
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+    padding:clamp(20px, 4vw, 38px);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+  }
+
+  .hero-inner::before{
+    content:"";
+    position:absolute;
+    inset-block-start:0;
+    inset-inline-start:0;
+    width:100%;
+    height:8px;
+    background:var(--accent);
+  }
+
+  .hero-sentence{
+    margin:0;
+    max-width:26ch;
+    font-size:clamp(1.25rem, 3.8vw, 2rem);
+    line-height:1.5;
+    font-weight:800;
+    text-wrap:balance;
+  }
+
+  .btn-wa{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:58px;
+    padding:0 30px;
+    border-radius:999px;
+    background:var(--accent);
+    color:#fff;
+    text-decoration:none;
+    font-weight:800;
+    font-size:clamp(1rem, 2.5vw, 1.15rem);
+    box-shadow:0 12px 26px rgba(124,20,36,.24);
+    transition:transform .18s ease, background .18s ease;
+  }
+
+  .btn-wa:hover{
+    background:var(--accent-dark);
+    transform:translateY(-1px);
+  }
+
+  .btn-wa:active{
+    transform:translateY(0);
+  }
+
+  .catalog{
+    padding:8px 0 48px;
+  }
+
+  .catalog-title{
+    margin:0 0 14px;
+    font-size:clamp(1.4rem, 3vw, 2rem);
+    line-height:1.2;
+  }
+
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:14px 0 22px;
+  }
+
+  .chip{
+    appearance:none;
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    color:var(--ink);
+    padding:9px 14px;
+    border-radius:999px;
+    font-size:.9rem;
+    font-weight:700;
+    cursor:pointer;
+    min-height:42px;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+
+  .chip:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  .chip.is-active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+
+  .product-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+
+  .product-card{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    overflow:hidden;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:0 8px 22px rgba(69,41,27,.05);
+  }
+
+  .product-card[hidden]{
+    display:none !important;
+  }
+
+  .product-media{
+    aspect-ratio:4 / 3;
+    display:grid;
+    place-items:center;
+    padding:14px;
+    background:#fff;
+    border-bottom:1px solid var(--line);
+  }
+
+  .product-media img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+
+  .product-body{
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    gap:10px;
+    padding:14px 15px 16px;
+  }
+
+  .product-category{
+    align-self:flex-start;
+    padding:4px 10px;
+    border-radius:999px;
+    background:var(--accent-soft);
+    color:var(--accent-dark);
+    font-size:.73rem;
+    font-weight:800;
+    line-height:1.4;
+  }
+
+  .product-name{
+    margin:0;
+    font-size:1rem;
+    line-height:1.55;
+    font-weight:800;
+    color:var(--ink);
+  }
+
+  .order-btn{
+    margin-top:auto;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:9px 12px;
+    border:1.5px solid var(--accent);
+    border-radius:12px;
+    background:transparent;
+    color:var(--accent);
+    text-decoration:none;
+    font-size:.86rem;
+    font-weight:800;
+    transition:background .18s ease, color .18s ease;
+  }
+
+  .order-btn:hover{
+    background:var(--accent);
+    color:#fff;
+  }
+
+  .site-footer{
+    margin-top:20px;
+    padding:32px 0 22px;
+    background:#211615;
+    color:#f9efe9;
+  }
+
+  .footer-grid{
+    display:grid;
+    gap:24px;
+  }
+
+  .footer-title{
+    margin:0;
+    font-size:1.25rem;
+    font-weight:800;
+  }
+
+  .footer-line{
+    margin:4px 0 0;
+    color:#cdbdb5;
+    font-size:.9rem;
+  }
+
+  .footer-contacts{
+    display:grid;
+    gap:10px;
+    margin:0;
+    font-style:normal;
+  }
+
+  .contact{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    color:#fff;
+    text-decoration:none;
+  }
+
+  .contact:last-child{
+    border-bottom:0;
+  }
+
+  .contact-label{
+    color:#cdbdb5;
+    font-size:.85rem;
+    font-weight:700;
+  }
+
+  .contact-value{
+    font-weight:800;
+  }
+
+  a.contact:hover .contact-value,
+  a.contact:focus-visible .contact-value{
+    text-decoration:underline;
+  }
+
+  .contact-static{
+    color:#fff;
+  }
+
+  .sr-only{
+    position:absolute !important;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+
+  .noscript{
+    margin:16px 0 0;
+    padding:14px 16px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    color:var(--muted);
+    font-weight:700;
+  }
+
+  @media (min-width:560px){
+    .product-grid{
+      grid-template-columns:repeat(2, 1fr);
+      gap:18px;
+    }
+  }
+
+  @media (min-width:760px){
+    .footer-grid{
+      grid-template-columns:1fr 1fr;
+      align-items:start;
+    }
+  }
+
+  @media (min-width:880px){
+    .product-grid{
+      grid-template-columns:repeat(3, 1fr);
+      gap:20px;
+    }
+  }
+
+  @media (min-width:1120px){
+    .product-grid{
+      grid-template-columns:repeat(4, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{
+      transition-duration:.01ms !important;
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="proposal-strip">نسخة مقترحة من حمزة أحمد — تصميم تجريبي وليس الموقع الرسمي</div>
+
+<header class="site-header">
+  <div class="wrap brand-row">
+    <div class="brand-mark" aria-hidden="true">ل</div>
+    <div>
+      <h1 class="brand-title">لمبـــادا <span class="brand-slash">/</span> <span class="brand-ocean">أوشن فودز</span></h1>
+      <p class="tagline">بسكويت وويفر — منذ عام 1979</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="طلب المنتجات">
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="hero-sentence">مجموعة منتجات لمبادا، واطلب أي منتج على واتساب مباشرة.</p>
+        <a class="btn-wa" href="https://wa.me/201276666803" target="_blank" rel="noopener noreferrer">اطلب على واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="products" aria-labelledby="catalog-title">
+    <div class="wrap">
+      <h2 class="catalog-title" id="catalog-title">المنتجات</h2>
+
+      <div class="chips" role="group" aria-label="تصفية المنتجات حسب الفئة">
+        <button type="button" class="chip is-active" data-filter="الكل" aria-pressed="true">الكل</button>
+        <button type="button" class="chip" data-filter="ويفر ميكس" aria-pressed="false">ويفر ميكس</button>
+        <button type="button" class="chip" data-filter="ويفر" aria-pressed="false">ويفر</button>
+        <button type="button" class="chip" data-filter="ساندويتش" aria-pressed="false">ساندويتش</button>
+        <button type="button" class="chip" data-filter="كرواسون" aria-pressed="false">كرواسون</button>
+        <button type="button" class="chip" data-filter="بسكويت" aria-pressed="false">بسكويت</button>
+        <button type="button" class="chip" data-filter="اهرامات" aria-pressed="false">اهرامات</button>
+        <button type="button" class="chip" data-filter="دادي" aria-pressed="false">دادي</button>
+      </div>
+
+      <p class="sr-only" id="filterStatus" role="status" aria-live="polite">عرض كل المنتجات</p>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <noscript>
+        <p class="noscript">لعرض المنتجات وتصفيتها، يلزم تفعيل JavaScript في المتصفح.</p>
+      </noscript>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-title">لمبـــادا / أوشن فودز</p>
+      <p class="footer-line">بسكويت وويفر — منذ عام 1979</p>
+    </div>
+
+    <address class="footer-contacts" aria-label="بيانات التواصل">
+      <a class="contact" href="tel:+2012222055645">
+        <span class="contact-label">هاتف</span>
+        <span class="contact-value" dir="ltr">01222205645</span>
+      </a>
+
+      <a class="contact" href="https://wa.me/201276666803" target="_blank" rel="noopener noreferrer">
+        <span class="contact-label">واتساب</span>
+        <span class="contact-value" dir="ltr">01276666803</span>
+      </a>
+
+      <span class="contact contact-static">
+        <span class="contact-label">فيسبوك</span>
+        <span class="contact-value">لمبادا / أوشن فودز</span>
+      </span>
+
+      <a class="contact" href="https://www.instagram.com/lambada.egypt/" target="_blank" rel="noopener noreferrer">
+        <span class="contact-label">إنستجرام</span>
+        <span class="contact-value" dir="ltr">lambada.egypt</span>
+      </a>
+    </address>
+  </div>
+</footer>
+
+<script>
+  const PRODUCTS = [
+    {t:"ويفر ميكس", c:"ويفر ميكس", i:"https://ocean-foods.com/Images/Lambada/MXN.png"},
+    {t:"ويفر ميكس", c:"ويفر ميكس", i:"https://ocean-foods.com/Images/Lambada/MXH.png"},
+    {t:"ويفر محشو بكريمة جوز الهند و مغطي بالشيكولاتة الطبيعي", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/FCCN.png"},
+    {t:"ويفر محشو بكريمة الشيكولاتة و مغطي بالشيكولاتة الطبيعي", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/FCCH.png"},
+    {t:"ويفر محشو بالشوكولاتة", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/FCH.png"},
+    {t:"ويفر الشيكولاتة الداكنة", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/FD.png"},
+    {t:"ويفر محشو بكريمة جوز الهند", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/FCN.png"},
+    {t:"ساندويتش", c:"ساندويتش", i:"https://ocean-foods.com/Images/Lambada/FSA.png"},
+    {t:"كرواسون", c:"كرواسون", i:"https://ocean-foods.com/Images/Lambada/Cro4.png"},
+    {t:"كرواسون", c:"كرواسون", i:"https://ocean-foods.com/Images/Lambada/Cro1.png"},
+    {t:"كرواسون", c:"كرواسون", i:"https://ocean-foods.com/Images/Lambada/Cro3.png"},
+    {t:"كرواسون", c:"كرواسون", i:"https://ocean-foods.com/Images/Lambada/Cro2.png"},
+    {t:"شوجر بسكويت سادة بالزبدة الطبيعي", c:"بسكويت", i:"https://ocean-foods.com/Images/Lambada/BSB.png"},
+    {t:"شوجر بسكويت سادة بجوز الهند و حبيبات السكر", c:"بسكويت", i:"https://ocean-foods.com/Images/Lambada/BSN.png"},
+    {t:"لاتيه بسكويت شاي", c:"بسكويت", i:"https://ocean-foods.com/Images/Lambada/BLT.png"},
+    {t:"لمبادا ويفر محشو و مغطي بالشيكولاتة الطبيعي", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/X5CC.png"},
+    {t:"ويفر محشو بالشوكولاتة الطبيعي", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/X5CH.png"},
+    {t:"ويفر محشو بكريمة جوز الهند", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/X5CN.png"},
+    {t:"اهرامات", c:"اهرامات", i:"https://ocean-foods.com/Images/Lambada/X5PC.png"},
+    {t:"ويفر محشو بكريمة الفراولة", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/X5R.png"},
+    {t:"ساندويتش", c:"ساندويتش", i:"https://ocean-foods.com/Images/Lambada/X5SA.png"},
+    {t:"ويفر محشو بكريمة الفانيليا", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/X5V.png"},
+    {t:"ويفر محشو بكريمة البندق", c:"ويفر", i:"https://ocean-foods.com/Images/Lambada/X5WN.png"},
+    {t:"ويفر دادي بكريمة جوز الهند", c:"دادي", i:"https://ocean-foods.com/Images/Lambada/X5DCN.png"},
+    {t:"ويفر دادي محشو بكريمة الشوكولاتة", c:"دادي", i:"https://ocean-foods.com/Images/Lambada/X5DCH.png"},
+    {t:"ساندويتش", c:"ساندويتش", i:"https://ocean-foods.com/Images/Lambada/X5DSA.png"},
+    {t:"بسكويت شاي دادي", c:"بسكويت", i:"https://ocean-foods.com/Images/Lambada/DS.png"},
+    {t:"اهرامات", c:"اهرامات", i:"https://ocean-foods.com/Images/Lambada/X5PN.png"}
+  ];
+
+  const grid = document.getElementById("productGrid");
+  const statusEl = document.getElementById("filterStatus");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+
+  function whatsappLink(product) {
+    const message = "مرحبًا، أرغب في طلب: " + product.t + " (" + product.c + ") من لمبادا";
+    return "https://wa.me/201276666803?text=" + encodeURIComponent(message);
+  }
+
+  function createProductCard(product) {
+    const card = document.createElement("article");
+    card.className = "product-card";
+    card.dataset.category = product.c;
+
+    const media = document.createElement("div");
+    media.className = "product-media";
+
+    const img = document.createElement("img");
+    img.src = product.i;
+    img.alt = product.t + " — " + product.c + " — لمبادا";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 800;
+    img.height = 600;
+
+    media.appendChild(img);
+
+    const body = document.createElement("div");
+    body.className = "product-body";
+
+    const category = document.createElement("span");
+    category.className = "product-category";
+    category.textContent = product.c;
+
+    const title = document.createElement("h3");
+    title.className = "product-name";
+    title.textContent = product.t;
+
+    const order = document.createElement("a");
+    order.className = "order-btn";
+    order.href = whatsappLink(product);
+    order.target = "_blank";
+    order.rel = "noopener noreferrer";
+    order.textContent = "اطلب على واتساب";
+    order.setAttribute("aria-label", "اطلب " + product.t + " على واتساب");
+
+    body.append(category, title, order);
+    card.append(media, body);
+
+    return card;
+  }
+
+  PRODUCTS.forEach(function (product) {
+    grid.appendChild(createProductCard(product));
+  });
+
+  function setFilter(filter) {
+    let visible = 0;
+
+    grid.querySelectorAll(".product-card").forEach(function (card) {
+      const show = filter === "الكل" || card.dataset.category === filter;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    chips.forEach(function (chip) {
+      const active = chip.dataset.filter === filter;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
+    });
+
+    statusEl.textContent = "عدد المنتجات المعروضة: " + visible;
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      setFilter(chip.dataset.filter);
+    });
+  });
+
+  setFilter("الكل");
+</script>
+</body>
+</html>
